@@ -13,34 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *******************************************************************************/
-package com.zebrunner.carina.demo.regression.dataprovider;
+package com.zebrunner.carina.demo;
 
-import java.util.Random;
+import java.lang.invoke.MethodHandles;
 
-import org.testng.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.annotations.Test;
 
 import com.zebrunner.carina.core.IAbstractTest;
 import com.zebrunner.carina.core.registrar.ownership.MethodOwner;
 
 /**
- * Carina regression test with retries and it's registration in Zafira.
- * It just generate failure in 75% of cases and on retry should improve statistic
+ * This is Hello World carina-demo tests.
  *
  * @author qpsdemo
  */
-public class DataproviderRetryTest2 implements IAbstractTest {
+public class HelloWorld implements IAbstractTest {
 
-    @Test(dataProvider = "DP1", dataProviderClass=DataproviderRetryTest.class)
+    private static final Logger LOGGER = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+    @Test()
     @MethodOwner(owner = "qpsdemo")
-    public void testDataproviderRetry2(String testRailColumn, int a, int b, int c) {
-        boolean isPassed = (new Random().nextInt(4) == 1) ? true : false;
-        Assert.assertTrue(isPassed);
-        
-        setCases(testRailColumn.split(","));
-        int actual = a * b;
-        int expected = c;
-        Assert.assertEquals(actual, expected, "Invalid sum result!");
+    public void helloWorld() {
+        LOGGER.info("Hello World!");
     }
 
 }
