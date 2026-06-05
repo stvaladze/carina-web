@@ -9,6 +9,8 @@ import com.zebrunner.carina.demo.gui.pages.onliner.MobileCatalogPage;
 import com.zebrunner.carina.demo.gui.pages.onliner.ProductDetailsPage;
 import com.zebrunner.carina.demo.gui.pages.onliner.ProductSummary;
 import com.zebrunner.carina.core.registrar.ownership.MethodOwner;
+import com.zebrunner.carina.demo.gui.pages.onliner.ComparePage;
+import java.util.List;
 
 public class OnlinerCatalogTest implements IAbstractTest {
 
@@ -164,4 +166,47 @@ public class OnlinerCatalogTest implements IAbstractTest {
         );
     }
 
+    @Test
+    @MethodOwner(owner = "Suliko Tvaladze")
+    public void testCompareProducts() {
+
+        HomePage homePage = new HomePage(getDriver());
+        homePage.open();
+
+        CatalogPage catalogPage =
+                homePage.openCatalog();
+
+        MobileCatalogPage mobileCatalogPage =
+                catalogPage.openMobilePhones();
+
+        mobileCatalogPage.selectApple();
+
+        List<String> expectedTitles =
+                mobileCatalogPage.getFirstTwoProductTitles();
+
+        mobileCatalogPage.selectTwoProductsForComparison();
+
+        ComparePage comparePage =
+                mobileCatalogPage.clickCompare();
+
+        Assert.assertTrue(
+                comparePage.isPageOpened(),
+                "Compare page was not opened"
+        );
+
+        List<String> actualTitles =
+                comparePage.getComparedProductTitles();
+
+        Assert.assertTrue(
+                actualTitles.stream().anyMatch(
+                        t -> t.contains(expectedTitles.get(0))),
+                "First product is missing on compare page"
+        );
+
+        Assert.assertTrue(
+                actualTitles.stream().anyMatch(
+                        t -> t.contains(expectedTitles.get(1))),
+                "Second product is missing on compare page"
+        );
+    }
 }

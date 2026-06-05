@@ -2,8 +2,8 @@ package com.zebrunner.carina.demo.gui.pages.onliner;
 
 public class ProductSummary {
 
-    private String title;
-    private String price;
+    private final String title;
+    private final String price;
 
     public ProductSummary(String title, String price) {
         this.title = title;
